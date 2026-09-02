@@ -1,8 +1,7 @@
 # 💫 About Me:
-I Anuj Yadav passionate frontend developer and 2nd-year B.Tech CSE student from India, deeply fascinated by the ever-evolving world of technology. Enthusiastic about leveraging innovative solutions to solve real-world challenges, I am constantly exploring new tools, frameworks, and ideas to grow as a developer. With a strong foundation in programming and a love for creating user-friendly interfaces, I am eager to connect, collaborate, and grow with like-minded individuals in the tech community. Let’s build the future together!<br><br>
+I Anuj Yadav passionate MERN Stack developer and final year B.Tech CSE student from India, deeply fascinated by the ever-evolving world of technology. Enthusiastic about leveraging innovative solutions to solve real-world challenges, I am constantly exploring new tools, frameworks, and ideas to grow as a developer. With a strong foundation in programming and a love for creating user-friendly interfaces, I am eager to connect, collaborate, and grow with like-minded individuals in the tech community. Let’s build the future together!<br><br>
 🎓 **Education:** Pursuing Bachelor of Technology in Computer Science and Engineering at Lovely Professional University (CGPA: 7.76)[cite: 1]<br><br>
 🌱 I’m currently learning MERN<br><br>
-💬 Ask me about HTML,CSS,JAVASCRIPT,JAVA,TAILWIND.<br><br>
 📫 How to reach me anujyadav992241@gmail.com<br><br>
 ⚡ Fun fact Love to play online games and watch movies.<br><br>
 
