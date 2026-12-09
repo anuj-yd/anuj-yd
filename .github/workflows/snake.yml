@@ -1,0 +1,56 @@
+name: Generate Contribution Snake
+
+on:
+  schedule:
+    # Runs daily at 01:00 UTC
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generated-assets-publish
+  cancel-in-progress: false
+
+jobs:
+  generate-snake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate light and dark contribution snakes
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=#0E7490&color_dots=#F1F5F9,#BAE6FD,#38BDF8,#0E7490,#6D28D9
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#22D3EE&color_dots=#111827,#0E7490,#0891B2,#22D3EE,#A78BFA
+
+      - name: Publish to generated-assets branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin generated-assets >/dev/null 2>&1; then
+            git fetch origin generated-assets
+            git checkout -B generated-assets origin/generated-assets
+          else
+            git checkout --orphan generated-assets
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          mkdir -p snake
+          cp -f dist/github-contribution-grid-snake.svg snake/
+          cp -f dist/github-contribution-grid-snake-dark.svg snake/
+          git add snake/
+
+          if git diff --cached --quiet; then
+            echo "No changes to snake SVGs."
+            exit 0
+          fi
+
+          git commit -m "chore(actions): update contribution snake"
+          git push origin generated-assets
